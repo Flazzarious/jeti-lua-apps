@@ -1,0 +1,18 @@
+# Weekly version-update PRs for the repo's few package dependencies.
+# PRs target develop (main only takes PRs from develop). Dependabot alerts
+# and security updates are switched on separately in the repo settings.
+version: 2
+updates:
+  # Voice generator (tools/voice/requirements.txt, piper-tts); never deployed.
+  - package-ecosystem: "pip"
+    directory: "/tools/voice"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+
+  # Actions used in .github/workflows (none today; covers future ones).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
