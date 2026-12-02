@@ -40,8 +40,18 @@ Official PDF: https://github.com/JETImodel/Lua-Apps/tree/master/Doc
   area. Lua on the II
   apparently keeps the older coordinate space, and the II may scale it up on
   its larger display. Design with these numbers, not with 480 × 480.
-- **Firmware:** the emulator in use runs 6.04; the transmitter runs 6.03 or
-  newer.
+- **Firmware:** the emulator in use runs 6.04; Aaron's DS-24 II runs 6.06
+  (6.06.2463, August 2026, the latest DC/DS-24 II release as of 2026-12-02)
+  and his first-version DS-24 runs 5.08.
+  The emulator predates 6.05, which changed Lua behavior: each callback is
+  charged against a 10 ms budget, locals are isolated per app, deep
+  recursion no longer crashes, and Lua forms no longer capture the encoder
+  and Enter key. Check timing and key handling on the transmitter, not only
+  in the emulator.
+  6.05 also added Lua functions for volume control, Bluetooth key-press
+  interception and GPIO on the expansion ports. JETI has not published
+  their API, so `types/jeti.lua` doesn't stub them
+  ([6.05 release notes](https://jetiitalia.it/blog/note-di-rilascio-aggiornamenti-jeti-model/aggiornamenti-dcds-24-ii)).
 - **Device string:** `system.getDeviceType()` returns "JETI DS-24 II" in the
   emulator (firmware 6.04, 2026-09-27). Not yet checked on the transmitter.
 
