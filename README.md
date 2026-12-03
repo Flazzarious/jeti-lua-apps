@@ -350,6 +350,12 @@ thresholds fill in.
 and repeat limits. With the transmitter's voice (or without
 the voice files), each battery can play its own name file before the number.
 
+The gauges are shaded glass batteries with metal caps, drawn from images
+in `src/Apps/AG-BatCp/img/` (original artwork, MIT, made by
+[`tools/battery/make_battery.py`](tools/battery/make_battery.py); details in
+[spec 007](specs/007-battery-gauge-images/spec.md)). Without the `img/`
+folder the app draws plain outlined gauges instead.
+
 The voice files in `src/Apps/AG-BatCp/voice/` are generated with
 [`tools/voice/make_batcap.py`](tools/voice/README.md) (numbers shared with
 Speed Gauge's set) and licensed CC BY-SA 4.0, not MIT. Install =
