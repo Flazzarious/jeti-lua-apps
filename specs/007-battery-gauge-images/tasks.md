@@ -19,3 +19,10 @@
 - [ ] T009 Low-voltage alarm: red outline flashes; lost telemetry: empty shell with "NO / TELEM" (spec US1 scenarios 3-4)
 - [ ] T010 `DEBUG_CPU` on: CPU per call in the double window with 4 batteries; 30-minute run with no CPU-limit error (SC-002)
 - [ ] T011 Rename `img/` on the SD card: plain 0.2.1 gauges, no errors (SC-003); then the first-version DS-24 (SC-001)
+
+Seen so far (2026-12-04, released as 0.3.0 for others to try): on the DS-24
+II in the dark theme, one battery in both windows at 84 % (green), 18 % (red)
+and 7 % with the red low-voltage outline and the red fill still visible under
+the haloed text (E:\Screen036-038); on the first-version DS-24, one battery
+in both windows at 92 % (D:\Screen033). Still open: four batteries, the light
+theme, "NO / TELEM", the CPU run and the fallback without `img/`.
