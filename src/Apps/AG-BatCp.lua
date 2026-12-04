@@ -11,7 +11,7 @@
 -- contracts/). Research decisions are cited as R1..R14.
 
 local APP_NAME = "Battery Capacity"
-local APP_VERSION = "0.2.1"
+local APP_VERSION = "0.3.0"
 local peak = require("ag_peak")
 
 -- Debug switches, both off for release (R13).
@@ -110,6 +110,13 @@ local BAND_TXT = {
   { 255, 255, 255 }, { 65, 36, 2 }, { 255, 255, 255 }, { 255, 255, 255 },
 }
 local RED = { 226, 75, 74 }  -- low-voltage flash (FR-022)
+-- Shaded gauge images (spec 007): text over the dark glass is light in
+-- both themes; a faint line marks the top of the liquid.
+local GLASS_TXT = { 235, 235, 235 }
+local WHITE = { 255, 255, 255 }
+-- Halo behind the % text: colour, alpha and the eight 1 px offsets (x, y).
+local HALO, HALO_A = { 0, 0, 0 }, 200
+local HALO_OFF = { -1, -1, 0, -1, 1, -1, -1, 0, 1, 0, -1, 1, 0, 1, 1, 1 }
 
 -- FONT_MINI widths in Lua px, for the label fit check (R6). Measured on
 -- the DS-24 II with PROBE MODE 6 (Screen034, 2026-11-04). Single characters
@@ -2199,8 +2206,117 @@ local function fillSize(Lw, full, pct)
   return n
 end
 
+-- Shaded gauge images (spec 007), drawn by tools/battery/make_battery.py
+-- for each layout: shell (b), gloss (g) and the liquid in each band colour
+-- (f1..f4), named by orientation and image size, which follow from the
+-- layout. Loaded one file per frame, since lcd.loadImage is slow (API
+-- notes: it can use a callback's whole time budget); the gauge is drawn live
+-- until all six are in. A missing file (a layout with no images, such as a
+-- size not measured yet) means live drawing for that layout from then on.
+local IMG_DIR = "/Apps/AG-BatCp/img/"
+local IMG_PARTS = { "b", "g", "f1", "f2", "f3", "f4" }
+
+-- key "u" = upright (double window), "s" = on its side (small window).
+-- Returns the loaded set, or nil while loading or if a file is missing.
+local function imageSet(Lw, key)
+  local set = Lw[key]
+  if not set then
+    local w, h
+    if key == "u" then
+      w, h = Lw.dw, Lw.dy + Lw.dh - Lw.dCapY
+    else
+      w, h = Lw.capX + Lw.capW - Lw.sx, Lw.sh
+    end
+    set = { path = IMG_DIR .. key .. w .. "x" .. h .. "-", n = 0 }
+    Lw[key] = set
+  end
+  if set.ok == nil then
+    set.n = set.n + 1
+    local img = lcd.loadImage(set.path .. IMG_PARTS[set.n] .. ".png")
+    if not img then
+      set.ok = false
+    else
+      set[set.n] = img
+      if set.n == #IMG_PARTS then
+        set.ok = true
+      end
+    end
+  end
+  if set.ok then
+    return set
+  end
+  return nil
+end
+
+-- The % over an image gauge (FR-013, spec 007 FR-006): white with a dark
+-- halo, so it reads on every band colour, the glass and either theme. The
+-- firmware has no outlined font, so the halo is the text drawn at the eight
+-- 1 px offsets first. One colour everywhere, so no split at the liquid's
+-- edge is needed.
+local function drawImgText(tx, ty, text, font)
+  setColor(HALO, HALO_A)
+  for i = 1, #HALO_OFF, 2 do
+    lcd.drawText(tx + HALO_OFF[i], ty + HALO_OFF[i + 1], text, font)
+  end
+  setColor(WHITE)
+  lcd.drawText(tx, ty, text, font)
+end
+
+-- One image gauge: shell, the liquid clipped to the fill rectangle with a
+-- faint line on its edge, gloss, then the red outline on the flash phase of
+-- a low-voltage alarm (FR-022). ix, iy = image corner; body = outline rect.
+local function drawImgGauge(set, ix, iy, s, live, fx, fy, fw, fh, upright, bx, by, bw, bh)
+  lcd.drawImage(ix, iy, set[1])
+  if live and fw > 0 and fh > 0 then
+    lcd.setClipping(fx, fy, fw, fh)
+    lcd.drawImage(ix - fx, iy - fy, set[2 + s.band])
+    lcd.resetClipping()
+    setColor(WHITE, 60)
+    if upright then
+      lcd.drawFilledRectangle(fx, fy, fw, px(1))
+    else
+      lcd.drawFilledRectangle(fx + fw - px(1), fy, px(1), fh)
+    end
+  end
+  lcd.drawImage(ix, iy, set[2])
+  if live and s.lvOn and (system.getTimeCounter() // 500) % 2 == 0 then
+    setColor(RED)
+    lcd.drawRectangle(bx, by, bw, bh, px(2))
+    lcd.drawRectangle(bx + 1, by + 1, bw - 2, bh - 2, px(2))
+  end
+end
+
 -- Small window (150 x 23): one battery on its side (FR-010).
+local function drawSmallImg(Lw, ox, k, set)
+  local s = ss[k]
+  local live = s.tel == TEL.LIVE
+  local cx = ox + Lw.sx + Lw.sw // 2
+  local fw = live and fillSize(Lw, Lw.sfw, s.pct) or 0
+  drawImgGauge(set, ox + Lw.sx, Lw.sy, s, live, ox + Lw.sfx, Lw.sfy, fw, Lw.sfh, false,
+    ox + Lw.sx, Lw.sy, Lw.sw, Lw.sh)
+  if live then
+    local tx = cx - lcd.getTextWidth(FONT_NORMAL, s.txtPct) // 2
+    drawImgText(tx, Lw.sPctY, s.txtPct, FONT_NORMAL)
+  else
+    setColor(GLASS_TXT, 160)
+    local text = s.tel == TEL.LOST and TXT.noTel or TXT.dash
+    drawCentered(cx, Lw.sy + (Lw.sh - lcd.getTextHeight(FONT_MINI)) // 2, text, FONT_MINI)
+  end
+  if live then
+    setColor(fg)
+  else
+    setColor(fg, 100)
+  end
+  lcd.drawText(ox + Lw.stx, Lw.sLabelY, dv[k].label, FONT_MINI)
+  lcd.drawText(ox + Lw.stx, Lw.sValY, s.txtSmall, FONT_MINI)
+end
+
 local function drawSmall(Lw, ox, k)
+  local set = imageSet(Lw, "s")
+  if set then
+    drawSmallImg(Lw, ox, k, set)
+    return
+  end
   local s = ss[k]
   local live = s.tel == TEL.LIVE
   outlineColor(s, live)
@@ -2286,7 +2402,30 @@ end
 
 -- One upright battery in slot k of the double window (FR-011). Slots keep
 -- their four-battery positions; unused slots draw nothing.
-local function drawUpright(Lw, ox, k)
+local function drawUprightImg(Lw, set, x0, cx, s, live)
+  local fh = live and fillSize(Lw, Lw.dfh, s.pct) or 0
+  local fy = Lw.dfBottom - fh
+  local bx = x0 + Lw.dx
+  drawImgGauge(set, bx, Lw.dCapY, s, live, x0 + Lw.dfx, fy, Lw.dfw, fh, true,
+    bx, Lw.dy, Lw.dw, Lw.dh)
+  if live then
+    local tx = cx - lcd.getTextWidth(FONT_MINI, s.txtPct) // 2
+    drawImgText(tx, Lw.dPctY, s.txtPct, FONT_MINI)
+    setColor(fg)
+  else
+    setColor(GLASS_TXT, 160)
+    if s.tel == TEL.LOST then
+      drawCentered(cx, Lw.dNoY, TXT.no, FONT_MINI)
+      drawCentered(cx, Lw.dTelY, TXT.telem, FONT_MINI)
+    else
+      drawCentered(cx, Lw.dTelY, TXT.dash, FONT_MINI)
+    end
+    setColor(fg, 100)
+  end
+  drawCentered(cx, Lw.dLineY, s.txtLine, FONT_MINI)
+end
+
+local function drawUpright(Lw, ox, k, set)
   local s = ss[k]
   local live = s.tel == TEL.LIVE
   local x0 = ox + px(1) + (k - 1) * Lw.slotW
@@ -2297,6 +2436,10 @@ local function drawUpright(Lw, ox, k)
     setColor(fg, 100)
   end
   drawCentered(cx, Lw.dLabelY, dv[k].label, FONT_MINI)
+  if set then
+    drawUprightImg(Lw, set, x0, cx, s, live)
+    return
+  end
   outlineColor(s, live)
   lcd.drawFilledRectangle(cx - Lw.dCapW // 2, Lw.dCapY, Lw.dCapW, Lw.dCapH)
   lcd.drawRectangle(x0 + Lw.dx, Lw.dy, Lw.dw, Lw.dh, px(2))
@@ -2336,8 +2479,9 @@ local function printDouble(w, h)
     end
     Lw = view.double
   end
+  local set = imageSet(Lw, "u")   -- one file per frame while loading
   for k = 1, #bat do
-    drawUpright(Lw, ox, k)
+    drawUpright(Lw, ox, k, set)
   end
   if DEBUG_CPU then
     local cpu = system.getCPU()
