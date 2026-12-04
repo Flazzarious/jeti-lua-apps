@@ -97,7 +97,7 @@ APPS = [
     {
         "name": "Battery Capacity (DC/DS-24)",
         "script": "AG-BatCp",
-        "tag": "AG-BatCp-v0.2.1",
+        "tag": "AG-BatCp-v0.3.0",
         "author": "Aaron George",
         "hw": HW_DCDS24 + HW_DCDS24_II,   # tested on both (spec 005, T064)
         "description": "docs/apps/battery-capacity.html",
