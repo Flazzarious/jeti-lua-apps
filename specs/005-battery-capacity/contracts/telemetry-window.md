@@ -10,6 +10,11 @@ system.registerTelemetry(2, title2, 2, printDouble)  -- double: up to four (FR-0
 Titles default to "Battery" and "Batteries" and are editable (FR-009a);
 registered once in `init()`, so a new title shows after the next start.
 
+**Since 0.3.0 (spec 007)** the gauges are drawn from shaded images in
+`/Apps/AG-BatCp/img/` with the same positions and fill sizes; the drawing
+below is the fallback when a layout has no images. See
+[spec 007](../../007-battery-gauge-images/spec.md).
+
 Design sketches: [../assets/](../assets/) (arrangement and colours only;
 where they differ, this contract and the FRs win). Decisions: research R10.
 
