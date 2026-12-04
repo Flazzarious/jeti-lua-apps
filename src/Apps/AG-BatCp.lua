@@ -114,6 +114,9 @@ local RED = { 226, 75, 74 }  -- low-voltage flash (FR-022)
 -- both themes; a faint line marks the top of the liquid.
 local GLASS_TXT = { 235, 235, 235 }
 local WHITE = { 255, 255, 255 }
+-- Halo behind the % text: colour, alpha and the eight 1 px offsets (x, y).
+local HALO, HALO_A = { 0, 0, 0 }, 200
+local HALO_OFF = { -1, -1, 0, -1, 1, -1, -1, 0, 1, 0, -1, 1, 0, 1, 1, 1 }
 
 -- FONT_MINI widths in Lua px, for the label fit check (R6). Measured on
 -- the DS-24 II with PROBE MODE 6 (Screen034, 2026-11-04). Single characters
@@ -2245,45 +2248,18 @@ local function imageSet(Lw, key)
   return nil
 end
 
--- Text over an image gauge, split where the liquid's edge crosses it
--- (FR-013): band text colour over the liquid, light over the glass. The
--- liquid is the rectangle fx, fy, fw, fh; it fills from the bottom when
--- upright, else from the left. Each part is clipped, so neither draw covers
--- the other; setClipping moves the origin (API notes).
-local function drawImgText(tx, ty, text, font, fx, fy, fw, fh, band, upright)
-  local tw, th = lcd.getTextWidth(font, text), lcd.getTextHeight(font)
-  local fe = upright and fy or fx + fw          -- the liquid's edge
-  local inFill, outFill
-  if fw <= 0 or fh <= 0 then
-    outFill = true
-  elseif upright then
-    inFill, outFill = ty >= fe, ty + th <= fe
-  else
-    inFill, outFill = tx + tw <= fe, tx >= fe
+-- The % over an image gauge (FR-013, spec 007 FR-006): white with a dark
+-- halo, so it reads on every band colour, the glass and either theme. The
+-- firmware has no outlined font, so the halo is the text drawn at the eight
+-- 1 px offsets first. One colour everywhere, so no split at the liquid's
+-- edge is needed.
+local function drawImgText(tx, ty, text, font)
+  setColor(HALO, HALO_A)
+  for i = 1, #HALO_OFF, 2 do
+    lcd.drawText(tx + HALO_OFF[i], ty + HALO_OFF[i + 1], text, font)
   end
-  if inFill then
-    setColor(BAND_TXT[band])
-    lcd.drawText(tx, ty, text, font)
-  elseif outFill then
-    setColor(GLASS_TXT)
-    lcd.drawText(tx, ty, text, font)
-  elseif upright then
-    setColor(GLASS_TXT)
-    lcd.setClipping(tx, ty, tw, fe - ty)
-    lcd.drawText(0, 0, text, font)
-    setColor(BAND_TXT[band])
-    lcd.setClipping(tx, fe, tw, ty + th - fe)
-    lcd.drawText(0, ty - fe, text, font)
-    lcd.resetClipping()
-  else
-    setColor(BAND_TXT[band])
-    lcd.setClipping(tx, ty, fe - tx, th)
-    lcd.drawText(0, 0, text, font)
-    setColor(GLASS_TXT)
-    lcd.setClipping(fe, ty, tx + tw - fe, th)
-    lcd.drawText(tx - fe, 0, text, font)
-    lcd.resetClipping()
-  end
+  setColor(WHITE)
+  lcd.drawText(tx, ty, text, font)
 end
 
 -- One image gauge: shell, the liquid clipped to the fill rectangle with a
@@ -2320,7 +2296,7 @@ local function drawSmallImg(Lw, ox, k, set)
     ox + Lw.sx, Lw.sy, Lw.sw, Lw.sh)
   if live then
     local tx = cx - lcd.getTextWidth(FONT_NORMAL, s.txtPct) // 2
-    drawImgText(tx, Lw.sPctY, s.txtPct, FONT_NORMAL, ox + Lw.sfx, Lw.sfy, fw, Lw.sfh, s.band, false)
+    drawImgText(tx, Lw.sPctY, s.txtPct, FONT_NORMAL)
   else
     setColor(GLASS_TXT, 160)
     local text = s.tel == TEL.LOST and TXT.noTel or TXT.dash
@@ -2434,7 +2410,7 @@ local function drawUprightImg(Lw, set, x0, cx, s, live)
     bx, Lw.dy, Lw.dw, Lw.dh)
   if live then
     local tx = cx - lcd.getTextWidth(FONT_MINI, s.txtPct) // 2
-    drawImgText(tx, Lw.dPctY, s.txtPct, FONT_MINI, x0 + Lw.dfx, fy, Lw.dfw, fh, s.band, true)
+    drawImgText(tx, Lw.dPctY, s.txtPct, FONT_MINI)
     setColor(fg)
   else
     setColor(GLASS_TXT, 160)

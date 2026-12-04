@@ -40,8 +40,9 @@ width when upright, across the height on the side), a specular streak,
 - `drawImgGauge`: shell, clipped liquid (drawn at minus the clip corner,
   since `setClipping` moves the origin), a 1 px white line at alpha 60 on
   the liquid's edge, gloss, red outline on the low-voltage flash phase.
-- `drawImgText`: the straddle rule with two clipped draws, so no rectangle
-  has to cover the first draw.
+- `drawImgText`: white % text over a dark halo (`HALO`, `HALO_A`,
+  `HALO_OFF`: eight 1 px offsets). If the halo costs too much CPU, the four
+  diagonal offsets alone are the fallback.
 - Live drawing (0.2.1) is unchanged and used when `imageSet` returns nil.
 - `APP_VERSION` 0.3.0.
 
