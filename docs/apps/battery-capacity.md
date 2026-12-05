@@ -5,7 +5,7 @@ brakes, lights, aux or flight packs) as battery gauges on the main screen,
 with spoken callouts that name the pack: "receiver two, 30 percent". For the
 JETI **DC/DS-24 II** and the **first-version DC/DS-24**.
 
-![Two receiver packs and the ECU pack on a Central Box 210](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-main.png)
+![The flight pack at 84 % in the single-size and double-size windows](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-main.png)
 
 ## What it does
 
@@ -14,7 +14,7 @@ JETI **DC/DS-24 II** and the **first-version DC/DS-24**.
   by % remaining, with the current (or, without a current sensor, the
   voltage) under it.
 
-  ![The single-size and double-size windows](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-windows.png)
+  ![The single-size and double-size windows, flight pack at 18 %](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-windows.png)
 - **Any capacity sensor:** mAh used (MUI, Central Box), % remaining, or the
   voltage alone, including the receivers' own voltages. An mAh pack starts at
   the % its resting voltage shows and counts down from there, so a
@@ -25,7 +25,7 @@ JETI **DC/DS-24 II** and the **first-version DC/DS-24**.
   optional current alarm, session max current and an optional "pack not
   full" check when you plug a pack in.
 
-  ![An empty flight pack: red outline and the low-voltage alarm](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-alarm.png)
+  ![A nearly empty flight pack (7 %, 21.5 V): red outline and the low-voltage alarm](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-alarm.png)
 - **Pack swap or brown-out:** after telemetry drops out and comes back, a
   fresh pack resets that pack's callouts; a brief dropout keeps them.
 - **Smart defaults** from the pack's category and chemistry (LiPo, LiHV,
@@ -54,9 +54,9 @@ the transmitter's own receiver-voltage alarm.
 
 Settings are saved per model.
 
-![The single-size window on a first-version DS-24](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-ds24.png)
+![Both windows on a first-version DS-24](https://raw.githubusercontent.com/Flazzarious/jeti-lua-apps/main/docs/apps/img/battery-capacity-ds24.png)
 
-*The single-size window on a first-version DS-24.*
+*Both windows on a first-version DS-24.*
 
 ## Credits and licenses
 
