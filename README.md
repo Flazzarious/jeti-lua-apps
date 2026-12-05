@@ -36,13 +36,13 @@ the summary. Full guide:
 <img src="docs/apps/img/throttle-setup-wizard-verify-passed.png" width="200" alt="Throttle Setup Wizard Verify: all four passed">
 <img src="docs/apps/img/throttle-setup-wizard-summary.png" width="200" alt="Throttle Setup Wizard Summary: setup complete with measured values">
 
-**Battery Capacity:** two receiver packs and the ECU on a Central Box 210,
-an empty pack (low-voltage alarm), both window sizes. More:
+**Battery Capacity:** both window sizes with the shaded gauges at 84 % and
+18 %, and an empty pack (red low-voltage outline). More:
 [Battery Capacity](docs/apps/battery-capacity.md).
 
-<img src="docs/apps/img/battery-capacity-main.png" width="200" alt="Battery Capacity: RX-1, RX-2 and ECU packs with current and voltage under each">
-<img src="docs/apps/img/battery-capacity-alarm.png" width="200" alt="Battery Capacity: the flight pack empty at 21.0 V, outlined in red for the low-voltage alarm">
-<img src="docs/apps/img/battery-capacity-windows.png" width="200" alt="Battery Capacity single-size and double-size windows, flight pack at 70%">
+<img src="docs/apps/img/battery-capacity-main.png" width="200" alt="Battery Capacity: the flight pack at 84% in the single-size and double-size windows">
+<img src="docs/apps/img/battery-capacity-alarm.png" width="200" alt="Battery Capacity: the flight pack at 7% and 21.5 V, outlined in red for the low-voltage alarm">
+<img src="docs/apps/img/battery-capacity-windows.png" width="200" alt="Battery Capacity: the flight pack at 18%, filled red, in both windows">
 
 ### Speed Gauge
 
