@@ -1,6 +1,6 @@
 {
   "integration": "speckit",
-  "version": "1.4.6",
+  "version": "1.4.8",
   "installed_at": "2026-09-27T05:25:36.322527+00:00",
   "files": {
     ".specify/scripts/powershell/common.ps1": "9eb4b79aa71bf7890244942ee5f3a0f7a411eef134a2d67532800a05b64b18dc",
@@ -15,6 +15,6 @@
     ".specify/templates/checklist-template.md": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1",
     ".specify/templates/plan-template.md": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4",
     ".specify/.gitignore": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88",
-    ".specify/scripts/powershell/markdown_sections.py": "5eb993abb110859efc6589a36f1017a42d028778c15238cbfa453fa776503c30"
+    ".specify/scripts/powershell/markdown_sections.py": "5d3920f3049e629d9f5761ee6a221d16ea526070eedce5be3224ecc4ea491e60"
   }
 }

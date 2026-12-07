@@ -1,14 +1,17 @@
 ---
 name: speckit-github-taskstoissues
-description: Convert existing tasks into actionable, dependency-ordered GitHub issues for the feature based on available design artifacts.
+description: Convert existing tasks into actionable, dependency-ordered GitHub issues
+  for the feature based on available design artifacts.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: spec-kit-core
-  source: github:commands/speckit.github.taskstoissues.md
+  source: extension:github
   version: 1.0.6
 user-invocable: true
 disable-model-invocation: false
 ---
+
+# Github Taskstoissues Skill
 
 ## User Input
 
