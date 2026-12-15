@@ -193,11 +193,16 @@ def main() -> int:
         print(f"Model not found: {args.model}")
         return 1
     try:
-        from piper import PiperVoice
+        # piper-tts 1.9.0 renamed the package to piper_tts; the old "piper"
+        # name still imports (with a DeprecationWarning) until 2.0.
         try:
-            from piper import SynthesisConfig
+            from piper_tts import PiperVoice, SynthesisConfig
         except ImportError:
-            from piper.config import SynthesisConfig
+            from piper import PiperVoice
+            try:
+                from piper import SynthesisConfig
+            except ImportError:
+                from piper.config import SynthesisConfig
     except ImportError:
         print("piper-tts is not installed: python -m pip install -r tools/voice/requirements.txt")
         return 1
