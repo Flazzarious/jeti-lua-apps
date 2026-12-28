@@ -75,8 +75,9 @@ pull request.
    `main`.
 3. Describe what changed, why, and how you tested it.
 
-The maintainer handles releases: a pull request from `develop` into `main`,
-then a tag such as `AG-FlmOt-v0.2.0`.
+The maintainer handles releases, following [RELEASING.md](RELEASING.md): a
+pull request from `develop` into `main`, a tag such as `AG-FlmOt-v0.2.0`, a
+GitHub Release, and publishing to JETI Studio.
 
 ### Naming and layout
 
@@ -100,7 +101,7 @@ src/Apps/lib/ag_xxxxx.lua  shared module, loaded with require("ag_xxxxx")
 Before opening a pull request:
 
 - `python tools/check.py` passes (syntax, forbidden APIs, naming, UTF-8, LF
-  line endings);
+  line endings, no `SIM = true`);
 - the VS Code Problems panel (LuaLS, configured by `.luarc.json`) shows no
   errors.
 

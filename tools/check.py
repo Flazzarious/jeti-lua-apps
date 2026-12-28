@@ -13,6 +13,8 @@
    Nothing else may sit at the top of src/Apps.
 5. Checks every checked .lua file declares its license in the first 15 lines
    ("SPDX-License-Identifier: MIT"), per LICENSE and constitution VIII.
+6. Fails an app that sets `local SIM = true`: simulated sensors are for
+   bench copies only, and the repo copy is what gets released (RELEASING.md).
 
 Exit code is non-zero if anything fails. Run from anywhere:
     python tools/check.py
@@ -62,6 +64,7 @@ LIB_NAME = re.compile(r"^ag_[a-z0-9]{1,5}\.lua$")      # shared module file
 IGNORED = {".gitkeep", ".DS_Store", "Thumbs.db"}
 SPDX = "SPDX-License-Identifier: MIT"
 SPDX_LINES = 15
+SIM_ON = re.compile(r"^\s*local\s+SIM\s*=\s*true\b", re.MULTILINE)
 
 
 def check_layout(errors: list[str]) -> None:
@@ -164,6 +167,10 @@ def main() -> int:
             errors.append(f"{rel}: CRLF line endings (Principle V)")
         if SPDX not in "\n".join(text.splitlines()[:SPDX_LINES]):
             errors.append(f"{rel}: missing '-- {SPDX}' in the first {SPDX_LINES} lines (Principle VIII)")
+        sim = SIM_ON.search(text)
+        if sim:
+            lineno = text.count("\n", 0, sim.start()) + 1
+            errors.append(f"{rel}:{lineno}: SIM = true; only bench copies simulate sensors (RELEASING.md)")
 
         if luac:
             result = subprocess.run(

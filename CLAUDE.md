@@ -100,9 +100,10 @@ src/Apps/lib/ag_xxxxx.lua  shared module, loaded with require("ag_xxxxx")
 - Feature work goes on `feature/NNN-name`, branched from `develop`, with the
   same `NNN-name` as the spec folder, and is merged back into `develop` by
   pull request. Never commit directly to `develop` either.
-- When `develop` is ready to release, open a PR from `develop` into `main`.
-  After it merges, tag the release `<script>-v<version>` (e.g.
-  `AG-SpdGa-v0.3.0`).
+- Release by following `RELEASING.md` step by step, every time: version
+  bump, PR from `develop` into `main`, tag `<script>-v<version>` (e.g.
+  `AG-SpdGa-v0.3.0`), GitHub Release (`--latest=false`), then the Apps.json
+  publish branch.
 - Spec Kit finds the feature via `.specify/feature.json`, not the branch
   name, so the `feature/` prefix is fine.
 - Ask before pushing, opening or merging pull requests, or tagging.
@@ -110,7 +111,7 @@ src/Apps/lib/ag_xxxxx.lua  shared module, loaded with require("ag_xxxxx")
 ## Checking work
 
 - `python tools/check.py` must pass (syntax, forbidden APIs, AG- naming, UTF-8,
-  LF).
+  LF, no `SIM = true`).
 - LuaLS diagnostics must show no errors (configured by `.luarc.json`).
 - You can't run the emulator. Say what to test in JETI Studio and on a test
   model instead of claiming the app works.

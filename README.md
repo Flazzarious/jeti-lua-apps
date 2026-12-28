@@ -382,9 +382,8 @@ release tag). Descriptions: [Speed Gauge](docs/apps/speed-gauge.md),
 [Throttle Setup Wizard](docs/apps/throttle-setup-wizard.md),
 [Battery Capacity](docs/apps/battery-capacity.md).
 
-For maintainers: after tagging a release, run
-`python tools/publish/make_apps_json.py`, commit `Apps.json` and merge it to
-`main`.
+For maintainers: releasing and publishing follow
+[RELEASING.md](RELEASING.md).
 
 Apps here are for telemetry, timers, announcements and displays only. Nothing
 in this repo may control surfaces, throttle or any flight function. See the
@@ -402,11 +401,12 @@ docs/examples/style/HELLO.lua     Style reference app (not deployed)
 docs/examples/                    Other reference code, incl. official Jeti demos
 docs/vendor/                      Generated full API text (gitignored)
 specs/NNN-<feature>/              spec.md, plan.md, tasks.md per feature
+RELEASING.md                      Release and publish checklist, every release
 src/Apps/                         Mirrors /Apps on the transmitter SD card
   AG-xxxxx.lua                    One script per app
   AG-xxxxx/                       That app's sounds, images, language files
   lib/ag_xxxxx.lua                Shared modules, require("ag_xxxxx")
-tools/check.py                    Syntax, forbidden-API, naming, encoding checks
+tools/check.py                    Syntax, forbidden-API, naming, encoding, SIM checks
 tools/pdf2md.py                   Converts Jeti's API PDF for local reference
 tests/test_ag_dens.lua            Optional desktop test for the density module (any Lua 5.3)
 tests/test_ag_peak.lua            Optional desktop test for the spike-filtered max module
@@ -491,6 +491,7 @@ release or hotfix branches.
   quickstart's emulator scenarios have been run.
 - Tag releases on `main` as `<script>-v<version>`, e.g. `AG-SpdGa-v1.0.0`,
   matching the app's `version` field. Each app has its own version.
+  Follow [RELEASING.md](RELEASING.md) for every release.
 - Never commit directly to `main` or `develop`.
 
 ## Style reference: HELLO.lua
