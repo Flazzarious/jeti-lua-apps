@@ -432,10 +432,14 @@ tools/probe/PROBE.lua             Dev tool: prints the screen/window sizes in th
 1. **VS Code extensions.** Open the folder and accept the recommended
    extensions (Lua by sumneko, EditorConfig). LuaLS reads `.luarc.json`, so
    diagnostics also work from the command line and for agents.
-2. **Spec Kit.** This repo already contains the constitution. Commit before
+2. **Spec Kit.** This repo already contains the constitution. Install the
+   Spec Kit version the repo's files were made with (`speckit_version` in
+   `.specify/init-options.json`; the weekly update bumps both). An older
+   `specify` can replace newer files with old ones. Commit before
    initializing, because `--force` may replace managed files:
    ```bash
-   uv tool install specify-cli
+   uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@v1.5.1
+   specify integration status                  # expect "Modified managed files: 0"
    specify init --here --force --integration claude --script ps
    git diff .specify/memory/constitution.md   # restore with git checkout if replaced
    ```
