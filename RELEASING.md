@@ -41,7 +41,8 @@ On the feature branch, before its pull request into `develop`:
       ```
 
 - [ ] Create the GitHub Release. Always `--latest=false`: the repo holds four
-      apps, so no single release is "the latest".
+      apps, so the "Latest" badge must not jump to whichever app was
+      released last. (GitHub can't clear the badge, only move it.)
 
       ```
       gh release create AG-SpdGa-v0.5.3 --verify-tag --latest=false \
