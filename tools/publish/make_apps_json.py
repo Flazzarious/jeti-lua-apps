@@ -56,7 +56,7 @@ APPS = [
     {
         "name": "Speed Gauge (DC/DS-24)",
         "script": "AG-SpdGa",
-        "tag": "AG-SpdGa-v0.5.1",
+        "tag": "AG-SpdGa-v0.5.3",
         "author": "Aaron George (based on DFM Speed Announcer by Dave McQueeney)",
         "hw": HW_DCDS24 + HW_DCDS24_II,   # both models since 0.4.0 (spec FR-013a)
         "description": "docs/apps/speed-gauge.html",
