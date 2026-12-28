@@ -635,12 +635,14 @@ settings screen must say the voice files are missing.
 - **FR-013**: The app MUST offer two main-screen telemetry windows on the
   DS-24 II (and DC-24 II), the maximum an app may register:
   - "Speed Gauge": the pilot places it at single or double size;
-  - a full-screen window titled "Speed Gauge (full screen)". On 2026-09-27
+  - a full-screen window titled "Speed Gauge XL". On 2026-09-27
     the user chose the same title as the first window. Transmitter testing
     on 2026-10-03 showed two identical "Speed Gauge" entries in Displayed
     telemetry, so the user asked for names that tell them apart. The
-    full-screen window has no title bar, so the name appears only in that
-    list.
+    full-screen window was named "Speed Gauge (full screen)". On 2026-12-28
+    the user found that title, shown above the full-screen window, longer
+    than needed and chose "Speed Gauge XL": short, and still distinct in
+    Displayed telemetry.
 - **FR-013a**: The gauge runs on the DC/DS-24 family: the II and, since
   2026-11-08, the original DC/DS-24. It is not supported on other
   transmitters. If the app runs on one, the telemetry window MUST show a

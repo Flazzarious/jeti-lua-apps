@@ -133,7 +133,7 @@ The gauge:
 
 - **Single size:** current speed, max, and a speed bar with the overspeed
   zone. **Double size:** a small dial beside the speed and max. **Full
-  screen** ("Speed Gauge (full screen)"): a large dial with a numbered
+  screen** ("Speed Gauge XL"): a large dial with a numbered
   scale, max in the dial, and rows for stall, overspeed, air density,
   elevation, temperature and the uncorrected sensor speed.
 - The dial's arc shows the current speed (overspeed color past the limit);
