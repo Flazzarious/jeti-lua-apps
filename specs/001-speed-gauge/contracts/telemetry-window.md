@@ -2,7 +2,7 @@
 
 ```lua
 system.registerTelemetry(1, "Speed Gauge", 0, printGauge)  -- pilot places it single or double
-system.registerTelemetry(2, "Speed Gauge (full screen)", 4, printGauge)  -- no status bar (R7, FR-013)
+system.registerTelemetry(2, "Speed Gauge XL", 4, printGauge)  -- no status bar (R7, FR-013)
 ```
 
 Size 0 lets the pilot place window 1 at single or double size. Size 4 is

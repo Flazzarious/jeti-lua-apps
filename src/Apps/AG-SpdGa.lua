@@ -18,7 +18,7 @@ local gauge = require("ag_gauge")
 local dens = require("ag_dens")
 
 local APP_NAME = "Speed Gauge"
-local APP_VERSION = "0.5.2"
+local APP_VERSION = "0.5.3"
 local AUDIO_DIR = "/Apps/AG-SpdGa/"
 local TICK_MS = 100         -- loop logic runs at most 10x per second (R9)
 -- The JETI Studio emulator draws each window's title bar inside the reported
@@ -1615,9 +1615,9 @@ local function init()
   -- Size 4 (no status bar), as DFM-InsP uses: size 3 is covered by the desktop's
   -- model tile on the DS-24 II (emulator, 2026-09-27).
   -- Distinct name so the pilot can tell the two apart in Displayed telemetry
-  -- (transmitter test, 2026-10-03). Size 4 has no title bar, so it shows
-  -- only in that list.
-  system.registerTelemetry(2, APP_NAME .. " (full screen)", 4, printGauge)
+  -- (transmitter test, 2026-10-03); "XL" instead of " (full screen)" since
+  -- 0.5.3, because the name also shows above the window (Aaron, 2026-12-28).
+  system.registerTelemetry(2, APP_NAME .. " XL", 4, printGauge)
 
   -- FR-028: tell the pilot the app is running and configured.
   -- Each announcement is wholly in the app voice or wholly in the fallback.

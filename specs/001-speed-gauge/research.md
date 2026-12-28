@@ -223,8 +223,10 @@ speedometer; local copy at `docs/vendor/gauge-reference.jpg`).
   - Window 1, "Speed Gauge", registered with **size 0**, so the pilot can
     place it at single or double size.
   - Window 2, full screen, registered with **size 4** (no status bar), titled
-    "Speed Gauge (full screen)" (changed 2026-10-03, FR-013: two identical
-    names couldn't be told apart in Displayed telemetry).
+    "Speed Gauge XL" (changed 2026-10-03, FR-013: two identical
+    names couldn't be told apart in Displayed telemetry; shortened from
+    "Speed Gauge (full screen)" on 2026-12-28 because the name also shows
+    above the window).
   - **Changed from size 3 after emulator testing (2026-09-27):** on the
     DS-24 II the desktop's model tile is drawn over a size-3 window's
     lower-left quarter. Size 4 has no overlay. DFM-InsP (MIT, studied only)
