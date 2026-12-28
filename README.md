@@ -19,7 +19,7 @@ Taken on a DS-24 II transmitter.
 
 **Speed Gauge:** full screen at 162 mph, single and double size
 
-<img src="docs/apps/img/speed-gauge.png" width="200" alt="Speed Gauge full screen: dial at 162 mph, max 160, with stall, overspeed, air density, elevation, temperature and raw speed rows">
+<img src="docs/apps/img/speed-gauge.png" width="200" alt="Speed Gauge XL (full screen): dial at 178 mph, max 233, with stall, overspeed, air density, elevation, temperature and raw speed rows">
 <img src="docs/apps/img/speed-gauge-double.png" width="200" alt="Speed Gauge single-size speed bar and double-size dial at 96 mph, max 219, on the main screen">
 
 **Flameout Alarm:** armed at idle (35,000 RPM), flameout alarm, disarmed
