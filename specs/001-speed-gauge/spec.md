@@ -135,6 +135,16 @@ principle I).
   the same as size 4; the setting is per app (a second app stayed in the
   default mode beside it). See FR-013b and research R18.
 
+### Session 2026-12-28 (0.5.2, overspeed re-arm)
+
+- Q: Should the overspeed warning repeat when speed hovers at the limit? →
+  A: No. DFM Speed Announcer 2.3 (2026-12-21) fixed this in its own app:
+  a warning re-arms only after speed moves 5% of the threshold (at least 2)
+  back past it. Aaron approved the same rule for Speed Gauge's overspeed
+  warning (weekly update check, 2026-12-27). The stall warning already
+  plays at most twice per slowdown (FR-010), so it is unchanged. Example:
+  overspeed 200 mph re-arms at 190 mph; overspeed 30 re-arms at 28.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Hear speed during flight (Priority: P1)
@@ -204,8 +214,10 @@ speed. Each warning should play exactly once per crossing.
    **When** sensor speed is below the stall warning speed, **Then** no stall
    warning plays (so it doesn't fire on the ground).
 3. **Given** speed rises above the overspeed warning speed, **Then** the
-   overspeed warning plays once and the stick vibrates, and it re-arms after
-   speed drops back to or below the overspeed speed.
+   overspeed warning plays once and the stick vibrates. It re-arms only
+   after speed drops 5% of the overspeed speed (at least 2) below it, so
+   speed hovering at the limit doesn't repeat the warning (changed
+   2026-12-28, 0.5.2).
 4. **Given** it is the first time this session that sensor speed exceeds
    "Callouts start above" (FR-009), **Then** "airspeed alive" plays once.
 5. **Given** density correction is on at 5,000 ft (standard temperature) and
@@ -605,7 +617,9 @@ settings screen must say the voice files are missing.
 - **FR-010**: The app MUST give the stall, overspeed and "airspeed alive"
   warnings as described in User Story 2, each once per crossing, with stick
   vibration patterns and spoken warnings. The stall warning plays at most
-  twice per slowdown and re-arms fully only above landing speed (US2 #1). The warnings use the Speed Gauge
+  twice per slowdown and re-arms fully only above landing speed (US2 #1). The
+  overspeed warning re-arms only 5% of its setting (at least 2) below it
+  (US2 #3, 0.5.2). The warnings use the Speed Gauge
   voice when available (FR-030), otherwise DFM's original recordings.
 - **FR-011**: Stall, landing-speed and "airspeed alive" checks MUST compare
   sensor speed (not density-corrected) against the user's settings. Those

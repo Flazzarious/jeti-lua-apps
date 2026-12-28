@@ -18,7 +18,7 @@ local gauge = require("ag_gauge")
 local dens = require("ag_dens")
 
 local APP_NAME = "Speed Gauge"
-local APP_VERSION = "0.5.1"
+local APP_VERSION = "0.5.2"
 local AUDIO_DIR = "/Apps/AG-SpdGa/"
 local TICK_MS = 100         -- loop logic runs at most 10x per second (R9)
 -- The JETI Studio emulator draws each window's title bar inside the reported
@@ -222,13 +222,15 @@ local densRowText = "OFF"   -- full-screen AIR DENSITY row: "+8%", "OFF" or "GPS
 local elevText, elevUnitText = "0", "ft"
 local stallText, overText = "45", "200"
 
--- Callout floor and max-speed callout (FR-008b, FR-019a, 2026-10-04), in
--- one table because the main chunk is near Lua's 200-local limit.
+-- Callout floor, max-speed callout (FR-008b, FR-019a, 2026-10-04) and the
+-- overspeed re-arm speed (FR-010, 0.5.2), in one table because the main
+-- chunk is near Lua's 200-local limit.
 local pk = {
   minSpoken = 5,            -- no callouts below this (5 mph in the user's units)
   holdMs = 1000,            -- announce a new max once it hasn't risen for this long
   at = nil,                 -- when the session max last rose; nil = nothing pending
   said = 0,                 -- last max announced (rounded), 0 = none yet
+  overRearm = 190,          -- overspeed re-arms at or below this; set by recomputeScale
 }
 
 local function recomputeSensor()
@@ -316,6 +318,10 @@ local function recomputeScale()
   scaleLabels = labels
   stallText = tostring(cfg.vStall)
   overText = tostring(cfg.vOver)
+  -- Overspeed re-arms only 5% of its setting (at least 2) below it, so speed
+  -- hovering at the limit can't repeat the warning (FR-010, 0.5.2; as DFM
+  -- Speed Announcer 2.3).
+  pk.overRearm = cfg.vOver - math.max(2, cfg.vOver * 0.05)
   scaleVer = scaleVer + 1
 end
 
@@ -505,7 +511,7 @@ local function checkWarnings(anySwitch)
   if sensorSpd > cfg.vStall and stallCount < STALL_MAX then
     stallArmed = true
   end
-  if shownSpd <= cfg.vOver then
+  if shownSpd <= pk.overRearm then
     overArmed = true
   end
   if not anySwitch then

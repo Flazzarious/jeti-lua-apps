@@ -89,6 +89,7 @@ Defaults: mph, landing 60, stall 45, overspeed 200.
 | 7a | Up to 50, down to 44 a third time | Silent (two per slowdown); then above 60 and down to 44 again: fires | US2 #1, FR-010 |
 | 7b | Continuous switch on, slow from 100 to 25 | Numbers every 2 s down to 30, then silent | FR-009a |
 | 8 | Up to 205 | Overspeed once + vibration | US2 #3 |
+| 8a | Hover 198–205 several times, then down to 189 and up to 205 | Silent while hovering (re-arms only at 190 or below); fires again after 189 | US2 #3, FR-010 (0.5.2) |
 | 9 | Repeat crossings 10× each | Exactly one warning per crossing | SC-002 |
 | 10 | Restart app, speed 40 without ever > 60 | No stall warning | US2 #2 |
 | 11 | Both switches off | Silence; gauge still moves | US1 #5, FR-012 |

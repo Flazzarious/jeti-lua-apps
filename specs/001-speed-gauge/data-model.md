@@ -144,7 +144,7 @@ Warnings (a crossing fires only while a switch is on; re-arming is always tracke
             (at most 2 stall warnings per slowdown, FR-010, 2026-10-03)
  continuous callouts: only while sensorSpd > vArm (FR-009a)
  overspeed: armed --[shownSpd > vOver]--> fired (sound, vibrate 3)
-            fired --[shownSpd <= vOver]--> armed
+            fired --[shownSpd <= vOver - max(2, 5% of vOver)]--> armed  (0.5.2)
  alive:     not said --[armed]--> said (once per session)
 
 Flight flags (whenever valid):
