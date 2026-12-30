@@ -32,7 +32,11 @@ gauge for the JETI **DC/DS-24**, both the II and the original.
 - JETI **DS-24 II / DC-24 II** (firmware 6.x; drawn in the screen's own
   pixels, so the full-screen dial uses most of the screen) or the original
   **DS-24 / DC-24** (tested with firmware 5.08).
-- A telemetry sensor that reports speed.
+- A telemetry sensor that reports speed. For the JETI MSpeed, there are
+  [3D-printable pitot tube mounts](https://www.thingiverse.com/thing:7462814)
+  on Thingiverse that the probe snaps into: a straight one for under a
+  wing, and one that tilts the probe 3° nose-out for the side of a fuselage
+  that curves in toward the nose.
 - **Only one speed announcer.** If you used **DFM Speed Announcer**
   before, remove it in *Applications → User Applications*. With both
   installed, both speak the speed: you hear two voices, and DFM's callouts
