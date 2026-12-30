@@ -57,6 +57,12 @@ reports speed as a telemetry value), or with GPS speed. With GPS the warnings
 use ground speed, so wind shifts them, and there is no air density
 correction.
 
+Using an MSpeed? Aaron's
+[3D-printable pitot tube mounts](https://www.thingiverse.com/thing:7462814)
+are on Thingiverse. The probe snaps into either version: a straight one for
+under a wing, or one that tilts the probe 3° nose-out for the side of a
+fuselage that curves in toward the nose.
+
 **Setup** (Applications → Speed Gauge):
 
 - **Speed sensor**, **sensor type** (airspeed or GPS) and **units** (mph,
